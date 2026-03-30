@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>فكة — فكتك صدقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--primary:#1A3A2A;--primary-light:#2D5A3D;--gold:#C9A84C;--confirm:#4CAF76;
+--bg:#FAF8F3;--card:#FFFFFF;--text:#1A1A1A;--text2:#6B7280;--danger:#E74C3C;
+--shadow:0 4px 20px rgba(0,0,0,0.06);--radius-lg:20px;--radius-sm:12px;
+}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);
+max-width:390px;margin:0 auto;min-height:100vh;position:relative;overflow-x:hidden;
+-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input{font-family:inherit;outline:none;border:none}
+
+/* ===== SCREENS ===== */
+.screen{display:none;min-height:100vh;padding-bottom:90px;animation:fadeIn .3s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== ONBOARDING ===== */
+#onboarding{background:var(--bg);padding-bottom:0;min-height:100vh;display:none;flex-direction:column}
+#onboarding.active{display:flex}
+.onboard-slides{flex:1;position:relative;overflow:hidden}
+.onboard-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+justify-content:center;padding:40px 30px;text-align:center;transition:transform .4s ease,opacity .4s ease;opacity:0;transform:translateX(-60px)}
+.onboard-slide.slide-active{opacity:1;transform:translateX(0)}
+.onboard-slide.slide-left{opacity:0;transform:translateX(60px)}
+.onboard-icon{width:140px;height:140px;margin-bottom:32px;border-radius:50%;
+background:linear-gradient(135deg,var(--primary),var(--primary-light));
+display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(26,58,42,.2)}
+.onboard-icon svg{width:64px;height:64px}
+.onboard-slide h2{font-size:24px;font-weight:800;color:var(--primary);margin-bottom:12px;line-height:1.5}
+.onboard-slide p{font-size:16px;color:var(--text2);line-height:1.8;max-width:300px}
+.onboard-example{background:var(--card);border-radius:var(--radius-sm);padding:20px;
+margin:20px 0;box-shadow:var(--shadow);width:100%;max-width:300px}
+.onboard-example .row{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.onboard-example .amount{font-size:22px;font-weight:700;color:var(--primary)}
+.onboard-example .fakka{font-size:22px;font-weight:700;color:var(--gold)}
+.onboard-example .arrow{color:var(--confirm);font-size:20px}
+.onboard-example .label{font-size:13px;color:var(--text2)}
+.cause-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:300px;margin-top:16px}
+.cause-card{background:var(--card);border-radius:var(--radius-sm);padding:16px 12px;
+text-align:center;box-shadow:var(--shadow);border:2px solid transparent;transition:.2s ease}
+.cause-card.selected{border-color:var(--gold);background:rgba(201,168,76,.08)}
+.cause-card svg{width:32px;height:32px;margin-bottom:8px}
+.cause-card span{font-size:14px;font-weight:600;color:var(--primary);display:block}
+.onboard-dots{display:flex;justify-content:center;gap:8px;padding:20px}
+.onboard-dots .dot{width:8px;height:8px;border-radius:50%;background:#D1D5DB;transition:.3s}
+.onboard-dots .dot.active{width:24px;border-radius:4px;background:var(--gold)}
+.onboard-bottom{padding:0 30px 40px;display:flex;flex-direction:column;gap:12px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;
+font-size:17px;font-weight:700;padding:16px;border-radius:var(--radius-sm);width:100%;
+transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px rgba(26,58,42,.25)}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{background:transparent;color:var(--text2);font-size:15px;font-weight:500;padding:12px}
+
+/* ===== HEADER ===== */
+.header{background:linear-gradient(135deg,var(--primary),var(--primary-light));
+padding:50px 24px 24px;border-radius:0 0 28px 28px;color:#fff;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-40px;left:-40px;width:120px;height:120px;
+border-radius:50%;background:rgba(255,255,255,.05)}
+.header::after{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;
+border-radius:50%;background:rgba(255,255,255,.03)}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.header-greeting{font-size:15px;opacity:.85}
+.header-icon{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);
+display:flex;align-items:center;justify-content:center}
+.balance-label{font-size:14px;opacity:.7;margin-bottom:4px}
+.balance-amount{font-size:48px;font-weight:800;line-height:1.1;direction:ltr;text-align:right}
+.balance-amount .currency{font-size:18px;font-weight:500;opacity:.7;margin-right:4px}
+.motivational{font-size:13px;opacity:.8;margin-top:12px;background:rgba(255,255,255,.1);
+padding:8px 14px;border-radius:20px;display:inline-block}
+
+/* ===== PROGRESS ===== */
+.progress-section{padding:20px 24px 0}
+.progress-card{background:var(--card);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.progress-label{font-size:14px;color:var(--text2)}
+.progress-values{font-size:14px;font-weight:700;color:var(--primary)}
+.progress-bar{height:10px;background:#E8E5DE;border-radius:5px;overflow:hidden;position:relative}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--confirm));
+border-radius:5px;transition:width 1s ease;position:relative}
+.progress-fill::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+animation:shimmer 2s infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* ===== TRANSACTIONS LIST ===== */
+.section{padding:20px 24px 0}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.section-title{font-size:17px;font-weight:700;color:var(--primary)}
+.section-link{font-size:13px;color:var(--gold);font-weight:600}
+.tx-card{background:var(--card);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow);
+margin-bottom:10px;display:flex;align-items:center;gap:14px;transition:transform .15s}
+.tx-card:active{transform:scale(.98)}
+.tx-icon{width:44px;height:44px;border-radius:var(--radius-sm);
+background:linear-gradient(135deg,#f0ebe3,#faf8f3);display:flex;align-items:center;
+justify-content:center;flex-shrink:0}
+.tx-icon svg{width:22px;height:22px}
+.tx-info{flex:1}
+.tx-name{font-size:15px;font-weight:600}
+.tx-date{font-size:12px;color:var(--text2);margin-top:2px}
+.tx-amounts{text-align:left;flex-shrink:0}
+.tx-total{font-size:14px;font-weight:600;color:var(--text)}
+.tx-fakka{font-size:13px;font-weight:700;color:var(--confirm);margin-top:2px}
+
+/* ===== IMPACT CARD ===== */
+.impact-card{background:linear-gradient(135deg,var(--primary),var(--primary-light));
+border-radius:var(--radius-lg);padding:20px;color:#fff;box-shadow:0 8px 30px rgba(26,58,42,.2)}
+.impact-title{font-size:15px;font-weight:600;opacity:.9;margin-bottom:16px}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.impact-item .num{font-size:28px;font-weight:800;color:var(--gold)}
+.impact-item .lbl{font-size:11px;opacity:.8;margin-top:4px}
+
+/* ===== FAB ===== */
+.fab{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
+width:56px;height:56px;border-radius:50%;
+background:linear-gradient(135deg,var(--gold),#D4B85A);color:var(--primary);
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 8px 25px rgba(201,168,76,.35);z-index:50;transition:transform .15s}
+.fab:active{transform:translateX(-50%) scale(.9)}
+.fab svg{width:26px;height:26px}
+
+/* ===== ADD TRANSACTION ===== */
+.add-header{background:linear-gradient(135deg,var(--primary),var(--primary-light));
+padding:50px 24px 28px;color:#fff;text-align:center;border-radius:0 0 28px 28px}
+.add-header h2{font-size:20px;font-weight:700}
+.add-back{position:absolute;top:52px;right:20px;background:rgba(255,255,255,.15);
+width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.add-back svg{width:18px;height:18px}
+.add-form{padding:24px}
+.form-group{margin-bottom:20px}
+.form-label{font-size:14px;color:var(--text2);margin-bottom:8px;display:block;font-weight:500}
+.form-input{width:100%;background:var(--card);border:2px solid #E8E5DE;border-radius:var(--radius-sm);
+padding:16px;font-size:16px;font-weight:600;color:var(--text);transition:.2s}
+.form-input:focus{border-color:var(--gold)}
+.form-input::placeholder{color:#C4C4C4;font-weight:400}
+.fakka-preview{background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(76,175,118,.08));
+border:2px solid var(--gold);border-radius:var(--radius-lg);padding:24px;text-align:center;
+margin:24px 0;transition:all .3s}
+.fakka-preview.hidden{opacity:0;transform:scale(.95)}
+.fakka-preview .label{font-size:14px;color:var(--text2);margin-bottom:8px}
+.fakka-preview .value{font-size:36px;font-weight:800;color:var(--gold)}
+.fakka-preview .unit{font-size:16px;font-weight:500;color:var(--text2)}
+.fakka-preview .msg{font-size:13px;color:var(--confirm);margin-top:8px;font-weight:600}
+
+/* ===== TRANSACTIONS SCREEN ===== */
+.filter-tabs{display:flex;gap:8px;padding:0 24px;margin-top:16px}
+.filter-tab{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;
+background:var(--card);color:var(--text2);box-shadow:var(--shadow);transition:.2s}
+.filter-tab.active{background:var(--primary);color:#fff}
+.tx-summary{background:var(--card);border-radius:var(--radius-lg);padding:16px 20px;
+margin:16px 24px 0;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center}
+.tx-summary .label{font-size:14px;color:var(--text2)}
+.tx-summary .total{font-size:24px;font-weight:800;color:var(--gold)}
+.tx-list{padding:16px 24px 0}
+
+/* ===== DONATE SCREEN ===== */
+.donate-hero{background:linear-gradient(135deg,var(--primary),var(--primary-light));
+padding:50px 24px 30px;color:#fff;text-align:center;border-radius:0 0 28px 28px}
+.donate-hero h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.donate-amount{font-size:48px;font-weight:800;color:var(--gold);margin:12px 0}
+.donate-amount .curr{font-size:18px;opacity:.7}
+.charity-card{background:var(--card);border-radius:var(--radius-lg);padding:20px;
+margin:20px 24px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:center}
+.charity-icon{width:56px;height:56px;border-radius:var(--radius-sm);
+background:linear-gradient(135deg,#E8F5EE,#F0F9F4);display:flex;align-items:center;
+justify-content:center;flex-shrink:0}
+.charity-icon svg{width:28px;height:28px}
+.charity-info h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.charity-info p{font-size:13px;color:var(--text2);line-height:1.6}
+.donate-btn-wrap{padding:20px 24px}
+.donate-success{display:none;flex-direction:column;align-items:center;justify-content:center;
+text-align:center;padding:60px 30px;min-height:60vh}
+.donate-success.show{display:flex}
+.donate-form.hide{display:none}
+.success-check{width:100px;height:100px;border-radius:50%;
+background:linear-gradient(135deg,var(--confirm),#3D9D64);display:flex;align-items:center;
+justify-content:center;margin-bottom:24px;animation:popIn .5s ease}
+@keyframes popIn{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.success-check svg{width:48px;height:48px}
+.donate-success h2{font-size:24px;font-weight:800;color:var(--primary);margin-bottom:8px}
+.donate-success p{font-size:15px;color:var(--text2);margin-bottom:32px}
+
+/* ===== SETTINGS ===== */
+.settings-header{background:linear-gradient(135deg,var(--primary),var(--primary-light));
+padding:50px 24px 24px;color:#fff;border-radius:0 0 28px 28px}
+.settings-header h2{font-size:20px;font-weight:700}
+.settings-section{padding:20px 24px 0}
+.settings-section h3{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:12px}
+.setting-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);
+overflow:hidden;margin-bottom:16px}
+.setting-item{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;
+border-bottom:1px solid #F0EDE6}
+.setting-item:last-child{border-bottom:none}
+.setting-item .info{flex:1}
+.setting-item .title{font-size:15px;font-weight:600}
+.setting-item .desc{font-size:12px;color:var(--text2);margin-top:2px}
+.radio-group{display:flex;flex-direction:column;gap:0}
+.radio-item{padding:14px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #F0EDE6}
+.radio-item:last-child{border-bottom:none}
+.radio-circle{width:22px;height:22px;border-radius:50%;border:2px solid #D1D5DB;
+display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s}
+.radio-item.selected .radio-circle{border-color:var(--gold);background:var(--gold)}
+.radio-item.selected .radio-circle::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+.radio-text{font-size:15px;font-weight:500}
+.toggle{width:48px;height:28px;border-radius:14px;background:#D1D5DB;position:relative;
+transition:.3s;flex-shrink:0}
+.toggle.on{background:var(--confirm)}
+.toggle::after{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;
+border-radius:50%;background:#fff;transition:.3s;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.toggle.on::after{right:auto;left:3px}
+.limit-input{width:80px;text-align:center;background:#F5F3EE;border-radius:8px;padding:8px;
+font-size:15px;font-weight:700;color:var(--primary);border:2px solid transparent}
+.limit-input:focus{border-color:var(--gold)}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:390px;
+background:var(--card);border-top:1px solid #F0EDE6;padding:8px 0 20px;
+display:flex;justify-content:space-around;z-index:100;
+box-shadow:0 -4px 20px rgba(0,0,0,.04)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 16px;
+border-radius:12px;transition:.2s;background:transparent;min-width:60px}
+.nav-item svg{width:24px;height:24px;transition:.2s}
+.nav-item span{font-size:11px;font-weight:600;color:var(--text2);transition:.2s}
+.nav-item.active svg{color:var(--primary)}
+.nav-item.active span{color:var(--primary)}
+.nav-item.active{background:rgba(26,58,42,.06)}
+
+/* ===== CONFETTI ===== */
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:999}
+.confetti{position:absolute;width:8px;height:8px;border-radius:2px;animation:confettiFall 2.5s ease forwards}
+@keyframes confettiFall{
+0%{transform:translateY(-20px) rotate(0);opacity:1}
+100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* ===== FLYING COIN ===== */
+.flying-coin{position:fixed;z-index:999;pointer-events:none;font-size:24px;
+animation:coinFly 1s ease-in forwards}
+@keyframes coinFly{
+0%{opacity:1;transform:scale(1)}
+50%{opacity:1;transform:scale(1.3)}
+100%{opacity:0;transform:scale(.5) translateY(-200px)}}
+
+/* ===== EMPTY STATE ===== */
+.empty-state{text-align:center;padding:60px 30px}
+.empty-state svg{width:80px;height:80px;opacity:.3;margin-bottom:16px}
+.empty-state p{font-size:15px;color:var(--text2)}
+
+/* ===== IMPACT TRANSLATION ===== */
+.impact-translated{background:var(--card);border-radius:var(--radius-lg);padding:20px;
+box-shadow:var(--shadow);margin-top:12px}
+.impact-translated-header{font-size:13px;color:var(--text2);margin-bottom:14px;font-weight:500}
+.impact-items{display:flex;flex-direction:column;gap:10px}
+.impact-row{display:flex;align-items:center;gap:12px;padding:10px 14px;
+border-radius:var(--radius-sm);background:linear-gradient(135deg,rgba(201,168,76,.04),rgba(76,175,118,.04));
+border:1px solid rgba(201,168,76,.12);transition:all .3s ease}
+.impact-row.achieved{background:linear-gradient(135deg,rgba(76,175,118,.08),rgba(201,168,76,.08));
+border-color:var(--confirm)}
+.impact-row.achieved .impact-row-icon{background:var(--confirm);color:#fff}
+.impact-row-icon{width:38px;height:38px;border-radius:10px;
+background:rgba(201,168,76,.12);display:flex;align-items:center;
+justify-content:center;font-size:18px;flex-shrink:0;transition:.3s}
+.impact-row-text{flex:1;font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
+.impact-row-text small{display:block;font-size:11px;font-weight:400;color:var(--text2);margin-top:2px}
+.impact-row-check{width:22px;height:22px;border-radius:50%;border:2px solid #D1D5DB;
+display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.3s}
+.impact-row.achieved .impact-row-check{border-color:var(--confirm);background:var(--confirm)}
+.impact-row.achieved .impact-row-check::after{content:'✓';color:#fff;font-size:12px;font-weight:700}
+
+/* ===== SMS FEED ===== */
+.sms-section{padding:0 24px}
+.sms-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sms-header-icon{width:40px;height:40px;border-radius:12px;
+background:linear-gradient(135deg,var(--primary),var(--primary-light));
+display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sms-header-icon svg{width:20px;height:20px;color:#fff}
+.sms-header-text h3{font-size:16px;font-weight:700;color:var(--primary)}
+.sms-header-text p{font-size:12px;color:var(--text2)}
+.sms-card{background:var(--card);border-radius:var(--radius-lg);padding:16px;
+box-shadow:var(--shadow);margin-bottom:10px;border-right:4px solid var(--gold);
+animation:slideInSms .4s ease}
+@keyframes slideInSms{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.sms-card-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sms-store-icon{width:40px;height:40px;border-radius:10px;background:#F5F3EE;
+display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sms-store-icon svg{width:20px;height:20px}
+.sms-store-info{flex:1}
+.sms-store-name{font-size:15px;font-weight:700;color:var(--text)}
+.sms-store-time{font-size:11px;color:var(--text2)}
+.sms-amount{font-size:18px;font-weight:800;color:var(--primary);direction:ltr;text-align:left}
+.sms-fakka-row{display:flex;align-items:center;justify-content:space-between;
+padding:10px 14px;background:linear-gradient(135deg,rgba(201,168,76,.06),rgba(76,175,118,.06));
+border-radius:var(--radius-sm)}
+.sms-fakka-info{display:flex;align-items:center;gap:8px}
+.sms-fakka-label{font-size:13px;color:var(--text2)}
+.sms-fakka-value{font-size:17px;font-weight:800;color:var(--gold)}
+.sms-add-btn{padding:8px 20px;border-radius:20px;font-size:13px;font-weight:700;
+background:linear-gradient(135deg,var(--confirm),#3D9D64);color:#fff;
+box-shadow:0 4px 12px rgba(76,175,118,.25);transition:transform .15s}
+.sms-add-btn:active{transform:scale(.93)}
+.sms-added-badge{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;
+background:rgba(76,175,118,.1);color:var(--confirm)}
+
+/* ===== HASALA (PIGGY BANK) ===== */
+.hasala-card{background:linear-gradient(135deg,var(--primary),var(--primary-light));
+border-radius:var(--radius-lg);padding:20px;color:#fff;margin:20px 24px 16px;
+box-shadow:0 8px 30px rgba(26,58,42,.2);position:relative;overflow:hidden}
+.hasala-card::before{content:'';position:absolute;top:-30px;left:-30px;width:100px;height:100px;
+border-radius:50%;background:rgba(255,255,255,.05)}
+.hasala-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.hasala-label{font-size:14px;opacity:.8}
+.hasala-icon{font-size:28px}
+.hasala-amount{font-size:36px;font-weight:800;color:var(--gold);direction:ltr;text-align:right}
+.hasala-amount .unit{font-size:14px;opacity:.7;margin-right:4px}
+.hasala-impact{font-size:12px;opacity:.85;margin-top:10px;padding:8px 14px;
+background:rgba(255,255,255,.1);border-radius:12px;display:inline-block}
+.hasala-donate-btn{margin-top:16px;width:100%;padding:14px;border-radius:var(--radius-sm);
+background:var(--gold);color:var(--primary);font-size:15px;font-weight:700;
+box-shadow:0 4px 15px rgba(201,168,76,.3);transition:transform .15s}
+.hasala-donate-btn:active{transform:scale(.97)}
+.sms-manual-btn{display:flex;align-items:center;justify-content:center;gap:8px;
+padding:14px;margin:4px 24px 16px;border-radius:var(--radius-sm);
+background:var(--card);color:var(--text2);font-size:14px;font-weight:600;
+box-shadow:var(--shadow);border:2px dashed #E8E5DE;transition:.2s}
+.sms-manual-btn:active{border-color:var(--gold);color:var(--primary)}
+
+/* ===== DONATE ENHANCED ===== */
+.donate-impact-section{padding:0 24px 20px}
+.donate-impact-card{background:var(--card);border-radius:var(--radius-lg);
+padding:20px;box-shadow:var(--shadow)}
+.donate-impact-header{font-size:14px;color:var(--text2);margin-bottom:14px;font-weight:500}
+.donate-charities{padding:0 24px}
+.donate-charity-option{background:var(--card);border-radius:var(--radius-lg);padding:16px;
+box-shadow:var(--shadow);margin-bottom:10px;display:flex;align-items:center;gap:14px;
+border:2px solid transparent;transition:.2s;cursor:pointer}
+.donate-charity-option.selected{border-color:var(--gold);background:rgba(201,168,76,.04)}
+.donate-charity-icon{width:48px;height:48px;border-radius:12px;display:flex;
+align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.donate-charity-text{flex:1}
+.donate-charity-text h4{font-size:15px;font-weight:700;margin-bottom:2px}
+.donate-charity-text p{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* ===== EXPLORE / OPPORTUNITIES ===== */
+.explore-search{padding:16px 24px 8px}
+.search-box{display:flex;align-items:center;gap:10px;background:var(--card);
+border-radius:var(--radius-sm);padding:12px 16px;box-shadow:var(--shadow);
+border:2px solid transparent;transition:.2s}
+.search-box:focus-within{border-color:var(--gold)}
+.search-box svg{width:20px;height:20px;color:var(--text2);flex-shrink:0}
+.search-box input{flex:1;border:none;outline:none;font-size:15px;font-weight:500;
+background:transparent;font-family:inherit;color:var(--text)}
+.search-box input::placeholder{color:#C4C4C4}
+.cat-chips{display:flex;gap:8px;padding:12px 24px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cat-chips::-webkit-scrollbar{display:none}
+.cat-chip{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;
+background:var(--card);color:var(--text2);box-shadow:var(--shadow);
+white-space:nowrap;flex-shrink:0;transition:.2s;display:flex;align-items:center;gap:6px}
+.cat-chip.active{background:var(--primary);color:#fff}
+.cat-chip .chip-icon{font-size:15px}
+
+.explore-balance{margin:0 24px 12px;padding:12px 16px;border-radius:var(--radius-sm);
+background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(76,175,118,.08));
+border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:space-between}
+.explore-balance .lbl{font-size:13px;color:var(--text2)}
+.explore-balance .val{font-size:18px;font-weight:800;color:var(--gold)}
+
+.opp-list{padding:0 24px 20px}
+.opp-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);
+margin-bottom:12px;overflow:hidden;transition:transform .15s}
+.opp-card:active{transform:scale(.98)}
+.opp-card-header{display:flex;align-items:center;gap:12px;padding:16px 16px 10px}
+.opp-platform-badge{padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;
+background:rgba(26,58,42,.06);color:var(--primary)}
+.opp-card-icon{width:44px;height:44px;border-radius:12px;display:flex;
+align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.opp-card-info{flex:1}
+.opp-card-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px}
+.opp-card-platform{font-size:11px;color:var(--text2)}
+.opp-card-body{padding:0 16px 12px}
+.opp-card-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:10px}
+.opp-card-progress{height:6px;background:#E8E5DE;border-radius:3px;overflow:hidden;margin-bottom:6px}
+.opp-card-progress-fill{height:100%;border-radius:3px;
+background:linear-gradient(90deg,var(--gold),var(--confirm));transition:width .8s ease}
+.opp-card-stats{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:12px}
+.opp-card-stats .raised{font-weight:700;color:var(--confirm)}
+.opp-card-footer{display:flex;gap:8px;padding:0 16px 16px}
+.opp-donate-btn{flex:1;padding:10px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;
+background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;
+box-shadow:0 4px 12px rgba(26,58,42,.2);transition:transform .15s;text-align:center}
+.opp-donate-btn:active{transform:scale(.97)}
+.opp-link-btn{padding:10px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;
+background:rgba(26,58,42,.06);color:var(--primary);transition:.2s;text-decoration:none;
+display:flex;align-items:center;gap:4px}
+
+/* Donate to opportunity modal */
+.opp-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;
+align-items:flex-end;justify-content:center;animation:fadeInModal .2s ease}
+.opp-modal-overlay.show{display:flex}
+@keyframes fadeInModal{from{opacity:0}to{opacity:1}}
+.opp-modal{background:var(--card);border-radius:24px 24px 0 0;width:390px;max-height:70vh;
+padding:24px;animation:slideUpModal .3s ease}
+@keyframes slideUpModal{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.opp-modal-handle{width:40px;height:4px;border-radius:2px;background:#D1D5DB;margin:0 auto 20px}
+.opp-modal-title{font-size:18px;font-weight:700;color:var(--primary);margin-bottom:4px}
+.opp-modal-platform{font-size:13px;color:var(--text2);margin-bottom:16px}
+.opp-modal-balance{background:linear-gradient(135deg,rgba(201,168,76,.06),rgba(76,175,118,.06));
+border:1px solid rgba(201,168,76,.15);border-radius:var(--radius-sm);
+padding:14px;text-align:center;margin-bottom:16px}
+.opp-modal-balance .lbl{font-size:13px;color:var(--text2);margin-bottom:4px}
+.opp-modal-balance .val{font-size:28px;font-weight:800;color:var(--gold)}
+.opp-modal-impact{font-size:13px;color:var(--text2);margin-bottom:16px;padding:10px 14px;
+background:rgba(76,175,118,.06);border-radius:var(--radius-sm);text-align:center}
+.opp-modal-actions{display:flex;flex-direction:column;gap:10px}
+.opp-modal-close{padding:12px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;
+background:transparent;color:var(--text2);text-align:center}
+</style>
+</head>
+<body>
+
+<!-- ============ ONBOARDING ============ -->
+<div id="onboarding" class="screen">
+  <div class="onboard-slides">
+    <!-- Slide 1 -->
+    <div class="onboard-slide slide-active" data-slide="0">
+      <div class="onboard-icon">
+        <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="#C9A84C" stroke-width="3"/><text x="32" y="38" text-anchor="middle" fill="#C9A84C" font-size="22" font-weight="bold" font-family="Tajawal">فكة</text></svg>
+      </div>
+      <h2>فكتك تصنع فرقاً</h2>
+      <p>كل هللة من مشترياتك اليومية تتحول<br>لصدقة جارية بدون ما تحس</p>
+    </div>
+    <!-- Slide 2 -->
+    <div class="onboard-slide" data-slide="1">
+      <div class="onboard-icon">
+        <svg viewBox="0 0 64 64" fill="none"><rect x="12" y="20" width="40" height="24" rx="4" stroke="#C9A84C" stroke-width="2.5"/><line x1="12" y1="30" x2="52" y2="30" stroke="#C9A84C" stroke-width="2"/><circle cx="44" cy="38" r="4" fill="#C9A84C"/></svg>
+      </div>
+      <h2>كيف تشتغل فكة؟</h2>
+      <p>كل عملية شراء تُكمَّل للريال الأعلى<br>والفرق يروح لصندوق صدقتك</p>
+      <div class="onboard-example">
+        <div class="row"><span class="label">دفعت</span><span class="amount">18.50</span></div>
+        <div class="row"><span class="arrow">↓</span></div>
+        <div class="row"><span class="label">فكتك</span><span class="fakka">0.50 هللة</span></div>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="onboard-slide" data-slide="2">
+      <div class="onboard-icon">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M32 12 L38 28 L52 28 L40 38 L44 52 L32 44 L20 52 L24 38 L12 28 L26 28Z" fill="#C9A84C"/></svg>
+      </div>
+      <h2>اختر قضيتك</h2>
+      <p>وين تحب تروح صدقتك؟</p>
+      <div class="cause-grid">
+        <div class="cause-card" data-cause="orphans" onclick="selectCause(this)">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="5" stroke="#1A3A2A" stroke-width="2"/><path d="M8 26c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#1A3A2A" stroke-width="2"/></svg>
+          <span>أيتام</span>
+        </div>
+        <div class="cause-card selected" data-cause="water" onclick="selectCause(this)">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 4 C16 4 6 16 6 22a10 10 0 0020 0C26 16 16 4 16 4z" stroke="#1A3A2A" stroke-width="2"/></svg>
+          <span>مياه نظيفة</span>
+        </div>
+        <div class="cause-card" data-cause="education" onclick="selectCause(this)">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="7" y="6" width="18" height="22" rx="2" stroke="#1A3A2A" stroke-width="2"/><line x1="11" y1="12" x2="21" y2="12" stroke="#1A3A2A" stroke-width="2"/><line x1="11" y1="17" x2="18" y2="17" stroke="#1A3A2A" stroke-width="2"/></svg>
+          <span>تعليم</span>
+        </div>
+        <div class="cause-card" data-cause="mosques" onclick="selectCause(this)">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 4 C16 4 10 10 10 14L10 26L22 26L22 14C22 10 16 4 16 4Z" stroke="#1A3A2A" stroke-width="2"/><rect x="6" y="26" width="20" height="2" rx="1" fill="#1A3A2A"/></svg>
+          <span>مساجد</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="onboard-dots">
+    <div class="dot active" data-dot="0"></div>
+    <div class="dot" data-dot="1"></div>
+    <div class="dot" data-dot="2"></div>
+  </div>
+  <div class="onboard-bottom">
+    <button class="btn-primary" id="onboardBtn" onclick="nextSlide()">التالي</button>
+    <button class="btn-secondary" id="skipBtn" onclick="finishOnboarding()">تخطّي</button>
+  </div>
+</div>
+
+<!-- ============ HOME ============ -->
+<div id="home" class="screen">
+  <div class="header">
+    <div class="header-top">
+      <div class="header-greeting">أهلاً بك 👋</div>
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </div>
+    </div>
+    <div class="balance-label">صندوق فكتك</div>
+    <div class="balance-amount"><span id="balanceDisplay">0.00</span> <span class="currency">ريال</span></div>
+    <div class="motivational" id="motivMsg"></div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-card">
+      <div class="progress-top">
+        <span class="progress-label">هدف الشهر</span>
+        <span class="progress-values"><span id="progressCurrent">0</span> / <span id="progressGoal">60</span> ريال</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">آخر المعاملات</span>
+      <button class="section-link" onclick="showScreen('transactions')">عرض الكل</button>
+    </div>
+    <div id="recentTx"></div>
+  </div>
+
+  <div class="section" style="padding-bottom:20px">
+    <div class="section-header"><span class="section-title">أثر فكتك</span></div>
+    <div class="impact-translated">
+      <div class="impact-translated-header">يمكن أن تساهم فكتك تقريبًا في...</div>
+      <div class="impact-items" id="impactItems"></div>
+    </div>
+  </div>
+
+  <button class="fab" onclick="showScreen('add')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+</div>
+
+<!-- ============ ADD / SMS FEED ============ -->
+<div id="add" class="screen">
+  <div class="add-header" style="position:relative">
+    <button class="add-back" onclick="showScreen('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <h2>رسائل المشتريات</h2>
+  </div>
+
+  <!-- Hasala (Piggy Bank) -->
+  <div class="hasala-card">
+    <div class="hasala-top">
+      <div class="hasala-label">حصالة الفكة</div>
+      <div class="hasala-icon">🏦</div>
+    </div>
+    <div class="hasala-amount"><span id="hasalaAmount">0.00</span> <span class="unit">ريال</span></div>
+    <div class="hasala-impact" id="hasalaImpact"></div>
+    <button class="hasala-donate-btn" onclick="showScreen('donate')">تبرّع بالحصالة</button>
+  </div>
+
+  <!-- SMS Feed -->
+  <div class="sms-section">
+    <div class="sms-header">
+      <div class="sms-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="sms-header-text">
+        <h3>عمليات مكتشفة</h3>
+        <p>من رسائل البنك — اسحب لتأكيد</p>
+      </div>
+    </div>
+    <div id="smsFeed"></div>
+  </div>
+
+  <button class="sms-manual-btn" onclick="showManualAdd()">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    إضافة يدوية
+  </button>
+
+  <!-- Manual Add (hidden by default) -->
+  <div class="add-form" id="manualAddForm" style="display:none">
+    <div class="form-group">
+      <label class="form-label">اسم المتجر</label>
+      <input class="form-input" id="storeName" type="text" placeholder="مثال: ستاربكس">
+    </div>
+    <div class="form-group">
+      <label class="form-label">المبلغ المدفوع</label>
+      <input class="form-input" id="storeAmount" type="number" inputmode="decimal" step="0.01" placeholder="0.00" oninput="calcFakka()">
+    </div>
+    <div class="fakka-preview hidden" id="fakkaPreview">
+      <div class="label">ستُضاف لحصالتك</div>
+      <div class="value" id="fakkaValue">0.00</div>
+      <div class="unit">هللة</div>
+      <div class="msg" id="fakkaMsg"></div>
+    </div>
+    <button class="btn-primary" onclick="addTransaction()" id="addTxBtn" disabled>أضف للحصالة</button>
+  </div>
+</div>
+
+<!-- ============ TRANSACTIONS ============ -->
+<div id="transactions" class="screen">
+  <div class="settings-header">
+    <h2>سجل المعاملات</h2>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="month" onclick="setFilter(this,'month')">هذا الشهر</button>
+    <button class="filter-tab" data-filter="last" onclick="setFilter(this,'last')">الشهر الماضي</button>
+    <button class="filter-tab" data-filter="all" onclick="setFilter(this,'all')">الكل</button>
+  </div>
+  <div class="tx-summary">
+    <span class="label">إجمالي الفكة</span>
+    <span class="total" id="txTotal">0.00 ريال</span>
+  </div>
+  <div class="tx-list" id="txList"></div>
+</div>
+
+<!-- ============ EXPLORE / OPPORTUNITIES ============ -->
+<div id="donate" class="screen">
+  <div class="settings-header">
+    <h2>فرص التبرع</h2>
+  </div>
+
+  <!-- Search -->
+  <div class="explore-search">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="exploreSearch" placeholder="ابحث عن فرصة... مسجد، يتيم، ماء" oninput="filterOpportunities()">
+    </div>
+  </div>
+
+  <!-- Category Chips -->
+  <div class="cat-chips" id="catChips">
+    <button class="cat-chip active" data-cat="all" onclick="setCat(this,'all')"><span class="chip-icon">🔥</span> الكل</button>
+    <button class="cat-chip" data-cat="water" onclick="setCat(this,'water')"><span class="chip-icon">💧</span> مياه</button>
+    <button class="cat-chip" data-cat="orphans" onclick="setCat(this,'orphans')"><span class="chip-icon">👦</span> أيتام</button>
+    <button class="cat-chip" data-cat="mosques" onclick="setCat(this,'mosques')"><span class="chip-icon">🕌</span> مساجد</button>
+    <button class="cat-chip" data-cat="education" onclick="setCat(this,'education')"><span class="chip-icon">📖</span> تعليم</button>
+    <button class="cat-chip" data-cat="food" onclick="setCat(this,'food')"><span class="chip-icon">🍽️</span> إطعام</button>
+    <button class="cat-chip" data-cat="health" onclick="setCat(this,'health')"><span class="chip-icon">🏥</span> صحة</button>
+    <button class="cat-chip" data-cat="relief" onclick="setCat(this,'relief')"><span class="chip-icon">🤲</span> إغاثة</button>
+    <button class="cat-chip" data-cat="housing" onclick="setCat(this,'housing')"><span class="chip-icon">🏠</span> إسكان</button>
+  </div>
+
+  <!-- Balance indicator -->
+  <div class="explore-balance">
+    <span class="lbl">رصيد حصالتك</span>
+    <span class="val" id="exploreBalance">0.00 ر.س</span>
+  </div>
+
+  <!-- Opportunities List -->
+  <div class="opp-list" id="oppList"></div>
+</div>
+
+<!-- ============ DONATE MODAL ============ -->
+<div class="opp-modal-overlay" id="oppModal">
+  <div class="opp-modal">
+    <div class="opp-modal-handle"></div>
+    <div class="opp-modal-title" id="modalTitle"></div>
+    <div class="opp-modal-platform" id="modalPlatform"></div>
+    <div class="opp-modal-balance">
+      <div class="lbl">ستتبرع بكامل رصيد حصالتك</div>
+      <div class="val" id="modalBalance">0.00 ر.س</div>
+    </div>
+    <div class="opp-modal-impact" id="modalImpact"></div>
+    <div class="opp-modal-actions">
+      <button class="btn-primary" id="modalDonateBtn" onclick="confirmOppDonate()">تبرّع الآن</button>
+      <button class="opp-modal-close" onclick="closeOppModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DONATE SUCCESS OVERLAY ============ -->
+<div class="opp-modal-overlay" id="donateSuccessOverlay">
+  <div class="opp-modal" style="text-align:center;padding-top:32px">
+    <div class="success-check" style="margin:0 auto 20px;width:80px;height:80px">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4"><path d="M12 24l8 8 16-16"/></svg>
+    </div>
+    <h2 style="font-size:22px;font-weight:800;color:var(--primary);margin-bottom:6px">صدقتك في ميزانك</h2>
+    <p id="donateSuccessMsg" style="font-size:14px;color:var(--text2);margin-bottom:16px">بارك الله فيك</p>
+    <div class="impact-translated" style="margin:0 0 20px;text-align:right">
+      <div class="impact-translated-header">ساهمت تقريبًا في...</div>
+      <div class="impact-items" id="successImpactItems"></div>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="closeDonateSuccess()">العودة للرئيسية</button>
+  </div>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<div id="settings" class="screen">
+  <div class="settings-header">
+    <h2>الإعدادات</h2>
+  </div>
+
+  <div class="settings-section">
+    <h3>طريقة التكميل</h3>
+    <div class="setting-card">
+      <div class="radio-group" id="roundingGroup">
+        <div class="radio-item selected" data-val="round1" onclick="setRounding(this)">
+          <div class="radio-circle"></div>
+          <span class="radio-text">أقرب ريال</span>
+        </div>
+        <div class="radio-item" data-val="round5" onclick="setRounding(this)">
+          <div class="radio-circle"></div>
+          <span class="radio-text">أقرب 5 ريال</span>
+        </div>
+        <div class="radio-item" data-val="percent1" onclick="setRounding(this)">
+          <div class="radio-circle"></div>
+          <span class="radio-text">نسبة 1٪ من كل معاملة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>الجمعية الخيرية</h3>
+    <div class="setting-card">
+      <div class="radio-group" id="charityGroup">
+        <div class="radio-item" data-val="orphans" onclick="setCharity(this)">
+          <div class="radio-circle"></div>
+          <span class="radio-text">رعاية الأيتام</span>
+        </div>
+        <div class="radio-item selected" data-val="water" onclick="setCharity(this)">
+          <div class="radio-circle"></div>
+          <span class="radio-text">سقيا الماء</span>
+        </div>
+        <div class="radio-item" data-val="education" onclick="setCharity(this)">
+          <div class="radio-circle"></div>
+          <span class="radio-text">دعم التعليم</span>
+        </div>
+        <div class="radio-item" data-val="mosques" onclick="setCharity(this)">
+          <div class="radio-circle"></div>
+          <span class="radio-text">بناء المساجد</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>خيارات أخرى</h3>
+    <div class="setting-card">
+      <div class="setting-item">
+        <div class="info">
+          <div class="title">الحد الأقصى الشهري</div>
+          <div class="desc">لا تتجاوز هذا المبلغ</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <input class="limit-input" id="maxLimit" type="number" value="100" onchange="saveSettings()">
+          <span style="font-size:13px;color:var(--text2)">ريال</span>
+        </div>
+      </div>
+      <div class="setting-item">
+        <div class="info">
+          <div class="title">إشعارات أسبوعية</div>
+          <div class="desc">تحديث عن تراكم فكتك</div>
+        </div>
+        <div class="toggle on" id="notifToggle" onclick="toggleNotif()"></div>
+      </div>
+    </div>
+  </div>
+  <div style="height:20px"></div>
+</div>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" data-screen="home" onclick="showScreen('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+    <span>الرئيسية</span>
+  </button>
+  <button class="nav-item" data-screen="transactions" onclick="showScreen('transactions')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="10"/></svg>
+    <span>المعاملات</span>
+  </button>
+  <button class="nav-item" data-screen="add" onclick="showScreen('add')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    <span>إضافة</span>
+  </button>
+  <button class="nav-item" data-screen="donate" onclick="showScreen('donate')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <span>الفرص</span>
+  </button>
+  <button class="nav-item" data-screen="settings" onclick="showScreen('settings')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    <span>الإعدادات</span>
+  </button>
+</nav>
+
+<!-- ============ CONFETTI CONTAINER ============ -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+// ===== STATE =====
+const DEFAULT_TX = [
+  {id:1,store:'ستاربكس',amount:23.75,fakka:0.25,date:'2026-03-28'},
+  {id:2,store:'الدانوب',amount:156.30,fakka:0.70,date:'2026-03-27'},
+  {id:3,store:'أوبر',amount:18.50,fakka:0.50,date:'2026-03-26'},
+  {id:4,store:'أمازون',amount:89.10,fakka:0.90,date:'2026-03-24'},
+  {id:5,store:'مكدونالدز',amount:47.00,fakka:0.00,date:'2026-03-22'},
+  {id:6,store:'جرير',amount:234.75,fakka:0.25,date:'2026-03-20'}
+];
+
+const MOTIVATIONALS = [
+  'فكتك اليوم = وجبة لطفل 🍽️',
+  'كل هللة تفرق... حرفياً! 💧',
+  'صدقة السر تطفئ غضب الرب ☀️',
+  'ما نقص مال من صدقة 🌱',
+  'هللاتك الصغيرة = أثر كبير 💚',
+  'ريال هنا وريال هناك... فرق حقيقي 🤲',
+  'البركة في التفاصيل الصغيرة ✨'
+];
+
+const CHARITIES = {
+  orphans:{name:'جمعية رعاية الأيتام',desc:'كفالة ورعاية الأيتام وتوفير حياة كريمة لهم'},
+  water:{name:'جمعية سقيا الماء',desc:'توفير مياه شرب نظيفة للمحتاجين في المناطق الأكثر فقراً'},
+  education:{name:'جمعية تعليم',desc:'دعم التعليم وتوفير الكتب والأدوات للطلاب المحتاجين'},
+  mosques:{name:'جمعية عمارة المساجد',desc:'بناء وترميم المساجد في المناطق النائية'}
+};
+
+// ===== IMPACT TRANSLATION =====
+const IMPACT_MAP = {
+  water:[
+    {cost:4.5, text:'عبوة ماء نظيف', icon:'💧'},
+    {cost:15, text:'يوم ماء لعائلة', icon:'🚰'},
+    {cost:45, text:'شهر ماء لأسرة', icon:'💦'},
+    {cost:150, text:'مساهمة في حفر بئر', icon:'⛏️'}
+  ],
+  orphans:[
+    {cost:5, text:'وجبة ليتيم', icon:'🍽️'},
+    {cost:15, text:'يوم كفالة يتيم', icon:'👦'},
+    {cost:50, text:'حقيبة مدرسية ليتيم', icon:'🎒'},
+    {cost:150, text:'شهر كفالة يتيم', icon:'🤲'}
+  ],
+  education:[
+    {cost:5, text:'قلم وكراسة', icon:'✏️'},
+    {cost:12, text:'مصحف كريم', icon:'📖'},
+    {cost:35, text:'حقيبة مدرسية', icon:'🎒'},
+    {cost:120, text:'شهر تعليم لطالب', icon:'🎓'}
+  ],
+  mosques:[
+    {cost:5, text:'لبنة في بناء مسجد', icon:'🧱'},
+    {cost:20, text:'سجادة صلاة', icon:'🕌'},
+    {cost:50, text:'مصحف للمسجد', icon:'📖'},
+    {cost:150, text:'مساهمة في بناء مسجد', icon:'🏗️'}
+  ]
+};
+
+function getImpactItems(amount, cause){
+  const items = IMPACT_MAP[cause] || IMPACT_MAP.water;
+  return items.map(item => {
+    const count = Math.floor(amount / item.cost);
+    return { ...item, count, achieved: count > 0 };
+  });
+}
+
+function renderImpactHTML(amount, cause){
+  const items = getImpactItems(amount, cause);
+  return items.map(item => {
+    const cls = item.achieved ? 'achieved' : '';
+    const countText = item.achieved
+      ? `${item.count} ${item.text}`
+      : `${item.text} (يحتاج ${item.cost} ر.س)`;
+    return `<div class="impact-row ${cls}">
+      <div class="impact-row-icon">${item.icon}</div>
+      <div class="impact-row-text">${countText}${item.achieved ? `<small>بقيمة ~${(item.count * item.cost).toFixed(0)} ر.س</small>` : ''}</div>
+      <div class="impact-row-check"></div>
+    </div>`;
+  }).join('');
+}
+
+function getQuickImpact(amount, cause){
+  const items = getImpactItems(amount, cause);
+  const achieved = items.filter(i => i.achieved);
+  if(achieved.length === 0) return 'كل هللة تفرق... واصل!';
+  const top = achieved[achieved.length - 1];
+  return `يمكن أن تساهم تقريبًا في ${top.count} ${top.text} ${top.icon}`;
+}
+
+// ===== SMS SIMULATION =====
+const SMS_STORES = [
+  {name:'ستاربكس', icon:'coffee', amounts:[18.50, 23.75, 27.00, 31.25, 15.50]},
+  {name:'الدانوب', icon:'cart', amounts:[156.30, 89.45, 234.70, 67.80, 312.15]},
+  {name:'أوبر', icon:'car', amounts:[18.50, 24.75, 32.00, 14.25, 45.60]},
+  {name:'أمازون', icon:'bag', amounts:[89.10, 149.99, 45.30, 199.75, 67.20]},
+  {name:'مكدونالدز', icon:'burger', amounts:[27.50, 35.75, 19.00, 42.25, 15.80]},
+  {name:'جرير', icon:'book', amounts:[234.75, 89.50, 45.25, 156.80, 312.40]},
+  {name:'بنده', icon:'cart', amounts:[78.30, 145.60, 52.75, 98.10, 201.45]},
+  {name:'نون', icon:'bag', amounts:[125.50, 67.80, 234.25, 89.90, 45.60]},
+  {name:'هنقرستيشن', icon:'burger', amounts:[45.75, 62.30, 28.50, 55.80, 38.25]},
+  {name:'كريم', icon:'car', amounts:[22.50, 35.75, 18.00, 42.25, 28.60]}
+];
+
+const SMS_ICONS = {
+  coffee:'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><path d="M17 8h1a4 4 0 010 8h-1"/><path d="M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8z"/><line x1="6" y1="2" x2="6" y2="5"/><line x1="10" y1="2" x2="10" y2="5"/><line x1="14" y1="2" x2="14" y2="5"/></svg>',
+  cart:'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>',
+  car:'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-2"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>',
+  burger:'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><path d="M3 11h18M5 11V7a7 7 0 0114 0v4M3 11l1 9h16l1-9"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>'
+};
+
+function generateSmsItems(){
+  const count = 3 + Math.floor(Math.random() * 3);
+  const used = new Set();
+  const items = [];
+  for(let i = 0; i < count; i++){
+    let idx;
+    do { idx = Math.floor(Math.random() * SMS_STORES.length); } while(used.has(idx) && used.size < SMS_STORES.length);
+    used.add(idx);
+    const store = SMS_STORES[idx];
+    const amount = store.amounts[Math.floor(Math.random() * store.amounts.length)];
+    const hoursAgo = Math.floor(Math.random() * 24) + 1;
+    items.push({
+      id: 'sms_' + Date.now() + '_' + i,
+      store: store.name,
+      icon: store.icon,
+      amount: amount,
+      hoursAgo: hoursAgo,
+      added: false
+    });
+  }
+  return items.sort((a,b) => a.hoursAgo - b.hoursAgo);
+}
+
+let smsItems = [];
+
+function renderSmsFeed(){
+  if(smsItems.length === 0) smsItems = generateSmsItems();
+
+  const hasalaEl = document.getElementById('hasalaAmount');
+  if(hasalaEl) hasalaEl.textContent = state.balance.toFixed(2);
+
+  const impactEl = document.getElementById('hasalaImpact');
+  if(impactEl) impactEl.textContent = getQuickImpact(state.balance, state.cause);
+
+  const feed = document.getElementById('smsFeed');
+  if(!feed) return;
+
+  feed.innerHTML = smsItems.map(sms => {
+    let fakka = 0;
+    if(state.rounding === 'round1'){
+      fakka = sms.amount % 1 === 0 ? 0 : Math.ceil(sms.amount) - sms.amount;
+    } else if(state.rounding === 'round5'){
+      fakka = sms.amount % 5 === 0 ? 0 : (Math.ceil(sms.amount / 5) * 5) - sms.amount;
+    } else {
+      fakka = sms.amount * 0.01;
+    }
+    fakka = Math.round(fakka * 100) / 100;
+
+    const timeText = sms.hoursAgo === 1 ? 'قبل ساعة' : `قبل ${sms.hoursAgo} ساعات`;
+    const iconSvg = SMS_ICONS[sms.icon] || SMS_ICONS.bag;
+
+    return `<div class="sms-card" id="${sms.id}">
+      <div class="sms-card-top">
+        <div class="sms-store-icon">${iconSvg}</div>
+        <div class="sms-store-info">
+          <div class="sms-store-name">${sms.store}</div>
+          <div class="sms-store-time">${timeText}</div>
+        </div>
+        <div class="sms-amount">${sms.amount.toFixed(2)} ر.س</div>
+      </div>
+      <div class="sms-fakka-row">
+        <div class="sms-fakka-info">
+          <span class="sms-fakka-label">الفكة:</span>
+          <span class="sms-fakka-value">${fakka.toFixed(2)} ر.س</span>
+        </div>
+        ${sms.added
+          ? '<span class="sms-added-badge">تمت الإضافة ✓</span>'
+          : `<button class="sms-add-btn" onclick="addFromSms('${sms.id}',${sms.amount},${fakka},'${sms.store}')">أضف للحصالة</button>`
+        }
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addFromSms(smsId, amount, fakka, store){
+  // Check max limit
+  if(state.balance + fakka > state.maxLimit){
+    fakka = Math.max(0, Math.round((state.maxLimit - state.balance) * 100) / 100);
+  }
+
+  const tx = {
+    id: state.nextId++,
+    store: store,
+    amount: amount,
+    fakka: fakka,
+    date: new Date().toISOString().split('T')[0]
+  };
+
+  state.transactions.unshift(tx);
+  state.balance = Math.round((state.balance + fakka) * 100) / 100;
+  saveState();
+
+  // Mark SMS as added
+  const sms = smsItems.find(s => s.id === smsId);
+  if(sms) sms.added = true;
+
+  spawnFlyingCoins(3);
+  renderSmsFeed();
+}
+
+function showManualAdd(){
+  const form = document.getElementById('manualAddForm');
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+
+function selectDonateCharity(el){
+  document.querySelectorAll('.donate-charity-option').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.cause = el.dataset.charity;
+  saveState();
+  renderDonateImpact();
+}
+
+function renderDonateImpact(){
+  const el = document.getElementById('donateImpactItems');
+  if(el) el.innerHTML = renderImpactHTML(state.balance, state.cause);
+}
+
+// ===== PLATFORMS & OPPORTUNITIES =====
+const PLATFORMS = [
+  {id:'ehsan', name:'إحسان', url:'ehsan.sa', color:'#1A6B4A'},
+  {id:'donations', name:'تبرع', url:'donations.sa', color:'#2D5A3D'},
+  {id:'shefa', name:'شفاء', url:'shefa.sa', color:'#E74C3C'},
+  {id:'ensan', name:'إنسان', url:'ensan.sa', color:'#C9A84C'},
+  {id:'sahem', name:'ساهم', url:'sahem.ksrelief.org', color:'#1A3A2A'},
+  {id:'etaam', name:'إطعام', url:'etaam.org.sa', color:'#E67E22'},
+  {id:'jood', name:'جود', url:'jood.fund', color:'#3498DB'},
+  {id:'waqfy', name:'وقفي', url:'waqfy.sa', color:'#8E44AD'},
+  {id:'soqia', name:'سقيا', url:'soqia.org.sa', color:'#2980B9'},
+  {id:'soqiat', name:'سمو للسقيا', url:'soqiat.org.sa', color:'#16A085'},
+  {id:'namaa', name:'نماء', url:'namaa.sa', color:'#27AE60'},
+  {id:'tarahum', name:'تراحم', url:'tarahum.org', color:'#D35400'},
+  {id:'joodeskan', name:'جود الإسكان', url:'joodeskan.sa', color:'#2C3E50'},
+  {id:'bertendha', name:'كن عونًا', url:'bertendha.sa', color:'#C0392B'},
+  {id:'snd', name:'سند الخير', url:'snd.org.sa', color:'#1ABC9C'}
+];
+
+const OPPORTUNITIES = [
+  {id:1, title:'حفر بئر ماء في اليمن', platform:'soqia', cat:'water', icon:'💧',
+   desc:'توفير مصدر مياه نظيفة دائم لقرية كاملة', goal:15000, raised:11200, bgColor:'rgba(41,128,185,.08)'},
+  {id:2, title:'كفالة 10 أيتام لمدة شهر', platform:'ensan', cat:'orphans', icon:'👦',
+   desc:'توفير المأكل والمسكن والتعليم لعشرة أيتام', goal:5000, raised:3400, bgColor:'rgba(201,168,76,.08)'},
+  {id:3, title:'بناء مسجد في قرية نائية', platform:'ehsan', cat:'mosques', icon:'🕌',
+   desc:'بناء مسجد صغير يخدم أهالي قرية بلا مصلى', goal:120000, raised:87000, bgColor:'rgba(139,92,246,.08)'},
+  {id:4, title:'توزيع 500 حقيبة مدرسية', platform:'donations', cat:'education', icon:'🎒',
+   desc:'حقائب مدرسية كاملة للطلاب المحتاجين', goal:25000, raised:18750, bgColor:'rgba(59,130,246,.08)'},
+  {id:5, title:'إفطار صائم في رمضان', platform:'etaam', cat:'food', icon:'🍽️',
+   desc:'توفير وجبات إفطار للصائمين في المساجد', goal:30000, raised:22500, bgColor:'rgba(230,126,34,.08)'},
+  {id:6, title:'سقيا ماء للحجاج', platform:'soqia', cat:'water', icon:'🚰',
+   desc:'توزيع مياه مبردة على حجاج بيت الله', goal:8000, raised:5600, bgColor:'rgba(22,160,133,.08)'},
+  {id:7, title:'علاج طفل من أمراض القلب', platform:'shefa', cat:'health', icon:'🏥',
+   desc:'تكاليف عملية قلب مفتوح لطفل محتاج', goal:45000, raised:38000, bgColor:'rgba(231,76,60,.08)'},
+  {id:8, title:'ترميم مسجد قديم', platform:'ehsan', cat:'mosques', icon:'🕌',
+   desc:'ترميم مسجد عمره أكثر من 40 سنة', goal:50000, raised:31000, bgColor:'rgba(139,92,246,.08)'},
+  {id:9, title:'طباعة 1000 مصحف', platform:'donations', cat:'education', icon:'📖',
+   desc:'طباعة وتوزيع مصاحف على المساجد والمدارس', goal:10000, raised:7200, bgColor:'rgba(59,130,246,.08)'},
+  {id:10, title:'كسوة 200 أسرة محتاجة', platform:'namaa', cat:'relief', icon:'🤲',
+   desc:'توفير ملابس الشتاء للأسر في المناطق الباردة', goal:20000, raised:12000, bgColor:'rgba(39,174,96,.08)'},
+  {id:11, title:'سداد إيجار 30 أسرة', platform:'joodeskan', cat:'housing', icon:'🏠',
+   desc:'سداد إيجارات أسر مهددة بالإخلاء', goal:90000, raised:54000, bgColor:'rgba(44,62,80,.08)'},
+  {id:12, title:'تنقية مياه لمخيمات لاجئين', platform:'sahem', cat:'water', icon:'💦',
+   desc:'توفير فلاتر تنقية مياه في مخيمات اللاجئين', goal:12000, raised:8400, bgColor:'rgba(41,128,185,.08)'},
+  {id:13, title:'توزيع 1000 وجبة أسبوعيًا', platform:'etaam', cat:'food', icon:'🥘',
+   desc:'وجبات ساخنة أسبوعية للعمالة والمحتاجين', goal:16000, raised:11200, bgColor:'rgba(230,126,34,.08)'},
+  {id:14, title:'كفالة طالب جامعي', platform:'donations', cat:'education', icon:'🎓',
+   desc:'تغطية رسوم فصل دراسي لطالب متفوق محتاج', goal:8000, raised:4800, bgColor:'rgba(59,130,246,.08)'},
+  {id:15, title:'إغاثة عاجلة — كوارث طبيعية', platform:'sahem', cat:'relief', icon:'🆘',
+   desc:'مساعدات عاجلة لمتضرري الزلازل والفيضانات', goal:200000, raised:156000, bgColor:'rgba(192,57,43,.08)'},
+  {id:16, title:'مشروع وقف ماء مستدام', platform:'waqfy', cat:'water', icon:'🌊',
+   desc:'إنشاء محطة تحلية صغيرة لقرية في أفريقيا', goal:35000, raised:21000, bgColor:'rgba(142,68,173,.08)'},
+  {id:17, title:'رعاية أرملة و4 أيتام', platform:'ensan', cat:'orphans', icon:'👨‍👩‍👧‍👦',
+   desc:'كفالة شهرية شاملة لأرملة مع أطفالها', goal:3600, raised:1800, bgColor:'rgba(201,168,76,.08)'},
+  {id:18, title:'تجهيز فصل دراسي ذكي', platform:'jood', cat:'education', icon:'💻',
+   desc:'شاشات وأجهزة تعليمية لمدرسة في قرية', goal:22000, raised:15400, bgColor:'rgba(52,152,219,.08)'}
+];
+
+let currentCat = 'all';
+let selectedOpp = null;
+
+function getPlatform(id){
+  return PLATFORMS.find(p => p.id === id) || PLATFORMS[0];
+}
+
+function renderOpportunities(){
+  const search = (document.getElementById('exploreSearch')?.value || '').trim();
+  const balEl = document.getElementById('exploreBalance');
+  if(balEl) balEl.textContent = state.balance.toFixed(2) + ' ر.س';
+
+  let filtered = OPPORTUNITIES;
+
+  if(currentCat !== 'all'){
+    filtered = filtered.filter(o => o.cat === currentCat);
+  }
+
+  if(search){
+    const q = search.toLowerCase();
+    filtered = filtered.filter(o =>
+      o.title.includes(q) || o.desc.includes(q) ||
+      getPlatform(o.platform).name.includes(q)
+    );
+  }
+
+  const list = document.getElementById('oppList');
+  if(!list) return;
+
+  if(filtered.length === 0){
+    list.innerHTML = `<div class="empty-state">
+      <svg viewBox="0 0 80 80" fill="none" stroke="#999" stroke-width="2"><circle cx="35" cy="35" r="22"/><path d="M50 50l18 18"/></svg>
+      <p>لا توجد فرص مطابقة — جرّب بحث مختلف</p></div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(opp => {
+    const platform = getPlatform(opp.platform);
+    const pct = Math.min((opp.raised / opp.goal) * 100, 100).toFixed(0);
+    const remaining = opp.goal - opp.raised;
+
+    return `<div class="opp-card">
+      <div class="opp-card-header">
+        <div class="opp-card-icon" style="background:${opp.bgColor}">${opp.icon}</div>
+        <div class="opp-card-info">
+          <div class="opp-card-title">${opp.title}</div>
+          <div class="opp-card-platform">عبر <strong>${platform.name}</strong> — ${platform.url}</div>
+        </div>
+      </div>
+      <div class="opp-card-body">
+        <div class="opp-card-desc">${opp.desc}</div>
+        <div class="opp-card-progress"><div class="opp-card-progress-fill" style="width:${pct}%"></div></div>
+        <div class="opp-card-stats">
+          <span>المتبقي: ${remaining.toLocaleString()} ر.س</span>
+          <span class="raised">${pct}% تم جمعه</span>
+        </div>
+        <div class="opp-card-footer" style="padding:0">
+          <button class="opp-donate-btn" onclick="openOppDonate(${opp.id})">وجّه فكتك هنا</button>
+          <a class="opp-link-btn" href="https://${platform.url}" target="_blank" onclick="event.stopPropagation()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            المنصة
+          </a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setCat(el, cat){
+  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentCat = cat;
+  renderOpportunities();
+}
+
+function filterOpportunities(){
+  renderOpportunities();
+}
+
+function openOppDonate(oppId){
+  const opp = OPPORTUNITIES.find(o => o.id === oppId);
+  if(!opp) return;
+  selectedOpp = opp;
+
+  const platform = getPlatform(opp.platform);
+  document.getElementById('modalTitle').textContent = opp.title;
+  document.getElementById('modalPlatform').textContent = `عبر ${platform.name} — ${platform.url}`;
+  document.getElementById('modalBalance').textContent = state.balance.toFixed(2) + ' ر.س';
+
+  const cause = opp.cat === 'food' ? 'orphans' : opp.cat === 'health' ? 'water' :
+                opp.cat === 'relief' ? 'orphans' : opp.cat === 'housing' ? 'education' : opp.cat;
+  document.getElementById('modalImpact').textContent = getQuickImpact(state.balance, cause);
+
+  document.getElementById('oppModal').classList.add('show');
+}
+
+function closeOppModal(){
+  document.getElementById('oppModal').classList.remove('show');
+  selectedOpp = null;
+}
+
+function confirmOppDonate(){
+  if(!selectedOpp) return;
+  const donatedAmount = state.balance;
+  const platform = getPlatform(selectedOpp.platform);
+  const oppTitle = selectedOpp.title;
+  const oppCat = selectedOpp.cat;
+
+  // Close modal without clearing selectedOpp yet
+  document.getElementById('oppModal').classList.remove('show');
+
+  // Map category
+  const cause = oppCat === 'food' ? 'orphans' : oppCat === 'health' ? 'water' :
+                oppCat === 'relief' ? 'orphans' : oppCat === 'housing' ? 'education' : oppCat;
+
+  // Show success
+  document.getElementById('donateSuccessMsg').textContent =
+    `بارك الله فيك — تبرعت بـ ${donatedAmount.toFixed(2)} ر.س لـ"${oppTitle}" عبر ${platform.name}`;
+
+  const successImpact = document.getElementById('successImpactItems');
+  if(successImpact) successImpact.innerHTML = renderImpactHTML(donatedAmount, cause);
+
+  document.getElementById('donateSuccessOverlay').classList.add('show');
+  launchConfetti();
+
+  state.balance = 0;
+  state.transactions = [];
+  state.donated = true;
+  smsItems = [];
+  selectedOpp = null;
+  saveState();
+}
+
+function closeDonateSuccess(){
+  document.getElementById('donateSuccessOverlay').classList.remove('show');
+  showScreen('home');
+}
+
+let state = loadState();
+
+function defaultState(){
+  return {
+    onboarded:false,
+    transactions:[...DEFAULT_TX],
+    balance:47.30,
+    goal:60,
+    cause:'water',
+    rounding:'round1',
+    maxLimit:100,
+    notifications:true,
+    donated:false,
+    nextId:7
+  };
+}
+
+function loadState(){
+  try{
+    const s = localStorage.getItem('fakka_state');
+    if(s) return JSON.parse(s);
+  }catch(e){}
+  return defaultState();
+}
+
+function saveState(){
+  localStorage.setItem('fakka_state', JSON.stringify(state));
+}
+
+// ===== SCREENS =====
+let currentScreen = 'home';
+let slideIndex = 0;
+
+function showScreen(id){
+  if(id === currentScreen && id !== 'add') return;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+
+  // Nav
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const navItem = document.querySelector(`.nav-item[data-screen="${id}"]`);
+  if(navItem) navItem.classList.add('active');
+
+  // Show/hide nav & fab
+  const nav = document.getElementById('bottomNav');
+  const fab = document.querySelector('.fab');
+  if(id === 'onboarding' || id === 'add'){
+    nav.style.display = 'none';
+    if(fab) fab.style.display = 'none';
+  } else {
+    nav.style.display = 'flex';
+    if(fab) fab.style.display = id === 'home' ? 'flex' : 'none';
+  }
+
+  // Screen-specific updates
+  if(id === 'home') renderHome();
+  if(id === 'transactions') renderTransactions();
+  if(id === 'donate') renderDonate();
+  if(id === 'settings') renderSettings();
+  if(id === 'add'){ resetAddForm(); renderSmsFeed(); }
+}
+
+// ===== ONBOARDING =====
+function nextSlide(){
+  if(slideIndex < 2){
+    slideIndex++;
+    updateSlides();
+    if(slideIndex === 2){
+      document.getElementById('onboardBtn').textContent = 'ابدأ رحلتك';
+      document.getElementById('skipBtn').style.display = 'none';
+    }
+  } else {
+    finishOnboarding();
+  }
+}
+
+function updateSlides(){
+  document.querySelectorAll('.onboard-slide').forEach((s,i)=>{
+    s.classList.remove('slide-active','slide-left');
+    if(i === slideIndex) s.classList.add('slide-active');
+    else if(i < slideIndex) s.classList.add('slide-left');
+  });
+  document.querySelectorAll('.onboard-dots .dot').forEach((d,i)=>{
+    d.classList.toggle('active', i === slideIndex);
+  });
+}
+
+function selectCause(el){
+  document.querySelectorAll('.cause-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.cause = el.dataset.cause;
+}
+
+function finishOnboarding(){
+  state.onboarded = true;
+  saveState();
+  showScreen('home');
+}
+
+// ===== HOME =====
+function renderHome(){
+  // Balance animation
+  animateNumber('balanceDisplay', state.balance, 2);
+
+  // Progress
+  const pct = Math.min((state.balance / state.goal) * 100, 100);
+  document.getElementById('progressCurrent').textContent = state.balance.toFixed(0);
+  document.getElementById('progressGoal').textContent = state.goal;
+  setTimeout(()=>{
+    document.getElementById('progressFill').style.width = pct + '%';
+  }, 200);
+
+  if(pct >= 100) setTimeout(()=>launchConfetti(), 800);
+
+  // Motivational
+  const dayIdx = new Date().getDate() % MOTIVATIONALS.length;
+  document.getElementById('motivMsg').textContent = MOTIVATIONALS[dayIdx];
+
+  // Recent transactions
+  const recent = state.transactions.slice(0, 3);
+  document.getElementById('recentTx').innerHTML = recent.map(tx => txCard(tx)).join('');
+
+  // Impact Translation
+  const impactEl = document.getElementById('impactItems');
+  if(impactEl) impactEl.innerHTML = renderImpactHTML(state.balance, state.cause);
+}
+
+function txCard(tx){
+  const storeIcons = {
+    'ستاربكس':'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><path d="M17 8h1a4 4 0 010 8h-1"/><path d="M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8z"/><line x1="6" y1="2" x2="6" y2="5"/><line x1="10" y1="2" x2="10" y2="5"/><line x1="14" y1="2" x2="14" y2="5"/></svg>',
+    'الدانوب':'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>',
+    'أوبر':'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-2"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+    'أمازون':'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>',
+    'مكدونالدز':'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><path d="M3 11h18M5 11V7a7 7 0 0114 0v4M3 11l1 9h16l1-9"/></svg>',
+    'جرير':'<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>'
+  };
+  const icon = storeIcons[tx.store] || '<svg viewBox="0 0 24 24" fill="none" stroke="#1A3A2A" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
+  const dateStr = formatDate(tx.date);
+  return `<div class="tx-card">
+    <div class="tx-icon">${icon}</div>
+    <div class="tx-info"><div class="tx-name">${tx.store}</div><div class="tx-date">${dateStr}</div></div>
+    <div class="tx-amounts"><div class="tx-total">${tx.amount.toFixed(2)} ر.س</div>
+    <div class="tx-fakka">+${tx.fakka.toFixed(2)}</div></div>
+  </div>`;
+}
+
+function formatDate(d){
+  const date = new Date(d);
+  const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  return `${date.getDate()} ${months[date.getMonth()]}`;
+}
+
+// ===== ADD TRANSACTION =====
+function resetAddForm(){
+  document.getElementById('storeName').value = '';
+  document.getElementById('storeAmount').value = '';
+  document.getElementById('fakkaPreview').classList.add('hidden');
+  document.getElementById('addTxBtn').disabled = true;
+}
+
+function calcFakka(){
+  const amount = parseFloat(document.getElementById('storeAmount').value);
+  const preview = document.getElementById('fakkaPreview');
+  const btn = document.getElementById('addTxBtn');
+
+  if(!amount || amount <= 0){
+    preview.classList.add('hidden');
+    btn.disabled = true;
+    return;
+  }
+
+  let fakka = 0;
+  if(state.rounding === 'round1'){
+    fakka = amount % 1 === 0 ? 0 : Math.ceil(amount) - amount;
+  } else if(state.rounding === 'round5'){
+    fakka = amount % 5 === 0 ? 0 : (Math.ceil(amount / 5) * 5) - amount;
+  } else {
+    fakka = amount * 0.01;
+  }
+  fakka = Math.round(fakka * 100) / 100;
+
+  preview.classList.remove('hidden');
+  document.getElementById('fakkaValue').textContent = fakka.toFixed(2);
+
+  const msgs = ['فكة بسيطة وأجر كبير','كل هللة تفرق','ريال على ريال يصير خير'];
+  document.getElementById('fakkaMsg').textContent = fakka > 0 ? msgs[Math.floor(Math.random()*msgs.length)] : 'المبلغ مكتمل — ما في فكة هالمرة';
+  btn.disabled = false;
+}
+
+function addTransaction(){
+  const store = document.getElementById('storeName').value.trim() || 'متجر';
+  const amount = parseFloat(document.getElementById('storeAmount').value);
+  if(!amount || amount <= 0) return;
+
+  let fakka = 0;
+  if(state.rounding === 'round1'){
+    fakka = amount % 1 === 0 ? 0 : Math.ceil(amount) - amount;
+  } else if(state.rounding === 'round5'){
+    fakka = amount % 5 === 0 ? 0 : (Math.ceil(amount / 5) * 5) - amount;
+  } else {
+    fakka = amount * 0.01;
+  }
+  fakka = Math.round(fakka * 100) / 100;
+
+  // Check max limit
+  if(state.balance + fakka > state.maxLimit){
+    fakka = Math.max(0, Math.round((state.maxLimit - state.balance) * 100) / 100);
+  }
+
+  const tx = {
+    id: state.nextId++,
+    store: store,
+    amount: amount,
+    fakka: fakka,
+    date: new Date().toISOString().split('T')[0]
+  };
+
+  state.transactions.unshift(tx);
+  state.balance = Math.round((state.balance + fakka) * 100) / 100;
+  saveState();
+
+  // Coin animation
+  spawnFlyingCoins(3);
+
+  setTimeout(()=>showScreen('home'), 600);
+}
+
+function spawnFlyingCoins(count){
+  for(let i = 0; i < count; i++){
+    setTimeout(()=>{
+      const coin = document.createElement('div');
+      coin.className = 'flying-coin';
+      coin.textContent = '🪙';
+      coin.style.left = (150 + Math.random() * 90) + 'px';
+      coin.style.top = (400 + Math.random() * 50) + 'px';
+      document.body.appendChild(coin);
+      setTimeout(()=>coin.remove(), 1000);
+    }, i * 150);
+  }
+}
+
+// ===== TRANSACTIONS =====
+let currentFilter = 'month';
+
+function setFilter(el, filter){
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = filter;
+  renderTransactions();
+}
+
+function renderTransactions(){
+  const now = new Date();
+  const thisMonth = now.getMonth();
+  const thisYear = now.getFullYear();
+
+  let filtered = state.transactions;
+  if(currentFilter === 'month'){
+    filtered = filtered.filter(tx=>{
+      const d = new Date(tx.date);
+      return d.getMonth() === thisMonth && d.getFullYear() === thisYear;
+    });
+  } else if(currentFilter === 'last'){
+    const lm = thisMonth === 0 ? 11 : thisMonth - 1;
+    const ly = thisMonth === 0 ? thisYear - 1 : thisYear;
+    filtered = filtered.filter(tx=>{
+      const d = new Date(tx.date);
+      return d.getMonth() === lm && d.getFullYear() === ly;
+    });
+  }
+
+  const total = filtered.reduce((s,tx)=>s+tx.fakka, 0);
+  document.getElementById('txTotal').textContent = total.toFixed(2) + ' ريال';
+
+  if(filtered.length === 0){
+    document.getElementById('txList').innerHTML = `<div class="empty-state">
+      <svg viewBox="0 0 80 80" fill="none" stroke="#999" stroke-width="2"><rect x="10" y="10" width="60" height="60" rx="8"/><line x1="25" y1="30" x2="55" y2="30"/><line x1="25" y1="42" x2="45" y2="42"/><line x1="25" y1="54" x2="50" y2="54"/></svg>
+      <p>لا توجد معاملات في هذه الفترة</p></div>`;
+    return;
+  }
+
+  document.getElementById('txList').innerHTML = filtered.map(tx=>txCard(tx)).join('');
+}
+
+// ===== DONATE / EXPLORE =====
+function renderDonate(){
+  renderOpportunities();
+}
+
+function resetDonate(){
+  showScreen('home');
+}
+
+// ===== SETTINGS =====
+function renderSettings(){
+  // Rounding
+  document.querySelectorAll('#roundingGroup .radio-item').forEach(r=>{
+    r.classList.toggle('selected', r.dataset.val === state.rounding);
+  });
+  // Charity
+  document.querySelectorAll('#charityGroup .radio-item').forEach(r=>{
+    r.classList.toggle('selected', r.dataset.val === state.cause);
+  });
+  document.getElementById('maxLimit').value = state.maxLimit;
+  document.getElementById('notifToggle').classList.toggle('on', state.notifications);
+}
+
+function setRounding(el){
+  document.querySelectorAll('#roundingGroup .radio-item').forEach(r=>r.classList.remove('selected'));
+  el.classList.add('selected');
+  state.rounding = el.dataset.val;
+  saveState();
+}
+
+function setCharity(el){
+  document.querySelectorAll('#charityGroup .radio-item').forEach(r=>r.classList.remove('selected'));
+  el.classList.add('selected');
+  state.cause = el.dataset.val;
+  saveState();
+}
+
+function toggleNotif(){
+  state.notifications = !state.notifications;
+  document.getElementById('notifToggle').classList.toggle('on', state.notifications);
+  saveState();
+}
+
+function saveSettings(){
+  state.maxLimit = parseInt(document.getElementById('maxLimit').value) || 100;
+  saveState();
+}
+
+// ===== ANIMATIONS =====
+function animateNumber(elId, target, decimals){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  const duration = 1200;
+  const start = performance.now();
+  const from = 0;
+
+  function tick(now){
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = from + (target - from) * eased;
+    el.textContent = current.toFixed(decimals);
+    if(progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function launchConfetti(){
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#C9A84C','#4CAF76','#1A3A2A','#E8D5A3','#7BC89C','#F0C040'];
+  for(let i = 0; i < 40; i++){
+    setTimeout(()=>{
+      const piece = document.createElement('div');
+      piece.className = 'confetti';
+      piece.style.left = Math.random() * 390 + 'px';
+      piece.style.top = '-10px';
+      piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+      piece.style.animationDelay = Math.random() * 0.5 + 's';
+      piece.style.animationDuration = (2 + Math.random()) + 's';
+      piece.style.width = (6 + Math.random()*6) + 'px';
+      piece.style.height = (6 + Math.random()*6) + 'px';
+      container.appendChild(piece);
+      setTimeout(()=>piece.remove(), 3000);
+    }, i * 30);
+  }
+}
+
+// ===== INIT =====
+function init(){
+  if(!state.onboarded){
+    showScreen('onboarding');
+  } else {
+    showScreen('home');
+  }
+}
+
+init();
+</script>
+</body>
+</html>
